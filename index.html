@@ -77,12 +77,6 @@ iframe{display:block;border:none;width:100%;height:100%;min-height:0}
 #drop{padding:clamp(22px,4vh,46px) 18px}
 .art{width:clamp(140px,21vh,198px);margin-bottom:16px}
 
-
-.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.examples button{background:white;border:1px solid var(--line);padding:14px 8px;gap:9px;font-size:.94rem;box-shadow:0 3px 12px #34267004}
-.examples button:hover{border-color:#a39ce6;background:#fdfcff}
-.tile{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;flex:none}
-.tile svg{width:22px;height:22px}
 #work{background:white}
 .toolbar{gap:10px}
 #name{font-size:.96rem;flex:1}
@@ -129,7 +123,6 @@ dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-
 #saveError,#imageError{color:#ac2644}
 #photoConfirm:disabled{opacity:.45}
 
-
 @media(orientation:portrait),(max-width:740px){
  #panes{flex-direction:column}
  #panes[data-mode=split] #editor{border-right:0;border-bottom:1px solid var(--line)}
@@ -137,8 +130,6 @@ dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-
 @media(max-width:740px){
  .toolbar{flex-wrap:wrap;gap:5px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
  #tabs{order:9;width:100%}#tabs button{flex:1;padding:0 5px}
- .examples{grid-template-columns:repeat(2,1fr);gap:8px}
- .examples button{padding:9px 6px}
 
  #lines{width:3ch;padding-left:4px}
 }
@@ -149,12 +140,8 @@ dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-
  #foot{padding-inline:6px;font-size:.82rem}
 }
 @media(max-height:600px){#home main{justify-content:flex-start}.tools{min-height:44px;padding-block:0}.toolbar{padding-block:3px}}
-#examplesBtn{margin-top:16px;color:#6046cc;font-size:.95rem}
-#samples .examples{margin-top:14px;grid-template-columns:1fr 1fr}
-#samples .examples button{justify-content:flex-start;padding:12px}
-#samples .examples button:first-child{grid-column:1/-1}
 #saveBox,#photoBox{max-width:450px}
-@media(max-width:680px){.actions{flex-direction:column;gap:10px;width:min(100%,290px)}#home main{padding:18px 14px 8px}#drop p{font-size:.9rem}#drop{padding:22px 10px}.art{width:138px}#samples{padding:16px}#samples .examples button{padding:9px 6px;gap:6px;font-size:.88rem}}
+@media(max-width:680px){.actions{flex-direction:column;gap:10px;width:min(100%,290px)}#home main{padding:18px 14px 8px}#drop p{font-size:.9rem}#drop{padding:22px 10px}.art{width:138px}}
 
 #code{min-width:0}#lines{padding-bottom:30px}
 @media(max-width:360px){.tools .ico{display:none}.tools button,.tools .option{padding-inline:5px}#foot .option{font-size:.85rem;gap:4px}#faults{padding-inline:6px}#faults .row{gap:3px}}
@@ -213,7 +200,6 @@ dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-
 <input type="file" id="file" accept=".html,.htm,text/html" hidden>
 <div id="error" role="alert" hidden></div>
 </section>
-<button id="examplesBtn"><svg class="ico"><use href="#play"/></svg>サンプル集を開く</button>
 </main>
 <footer id="privacy"><svg class="ico"><use href="#lock"/></svg>ファイルはこの端末内で処理されます</footer>
 </div>
@@ -280,14 +266,6 @@ dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-
 <p role="status" id="copyState"></p>
 <div class="end"><button class="secondary" id="selectText">全選択</button><button class="primary" id="copy">依頼文をコピー</button></div>
 </dialog>
-<dialog id="samples">
-<div class="row"><h2>サンプル集</h2><button class="iconbtn" data-dismiss aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
-<div class="examples">
-<button id="chart"><span class="tile" style="background:#e4eeff;color:#345fbb"><svg class="ico" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V4m7 15V9" stroke-width="3"/></svg></span>棒グラフ</button><button id="try"><span class="tile" style="background:#fff1d8;color:#a35c0b"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>昼と夜</button>
-<button id="profile"><span class="tile" style="background:#ffe8f0;color:#bb476d"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>自己紹介</button>
-<button id="quiz"><span class="tile" style="background:#e0f6f1;color:#138475"><svg class="ico"><use href="#question"/></svg></span>クイズ</button>
-<button id="game"><span class="tile" style="background:#eee9ff;color:#6645d8"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 5l1 6q0 5-5-1H7q-5 6-5 1l1-6q1-5 5-5ZM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg></span>ミニゲーム</button>
-</div></dialog>
 <dialog id="guide">
 <div class="row"><h2>使い方</h2><button class="iconbtn" id="done" aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
 <h3>iPadでファイルを開く</h3>
@@ -306,52 +284,6 @@ const byId = id => document.getElementById(id);
 const fileInput=byId('file'),homeView=byId('home'),work=byId('work'),stage=byId('stage'),
       code=byId('code'),drop=byId('drop'),scripts=byId('scripts'),pref=byId('jsPref');
 let initial='',returnTo,readId=0;
-const sample = `<!DOCTYPE html>
-<html lang="ja">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>空の色</title>
-<style>
-* { box-sizing:border-box }
-body { margin:0; background:#f2f6ff; color:#24274b; font-family:system-ui,sans-serif; text-align:center; transition:.4s }
-main { min-height:100vh; display:grid; justify-items:center; align-content:center; padding:24px; gap:20px }
-svg { width:min(100%,540px); border-radius:24px; background:#9ddcff; transition:.4s }
-h1 { margin:0; font-size:1.7rem }
-button { border:none; border-radius:30px; background:#553cd5; color:white; font:600 17px system-ui; padding:15px 32px; cursor:pointer }
-.night { background:#111532; color:white }
-.night svg { background:#25285f }
-.night button { background:#d4cbff; color:#282045 }
-.night .sun, body:not(.night) .moon { display:none }
-.night .land { filter:brightness(.6) }
-</style>
-<main>
-<h1 id="greeting">こんにちは！</h1>
-<svg viewBox="0 0 480 255" aria-label="山と湖の風景">
-  <circle class="sun" cx="334" cy="76" r="38" fill="#ffec97"/>
-  <g class="moon" fill="#fff7ca">
-    <path d="M345 40a38 38 0 1 0 21 57 36 36 0 0 1-21-57"/>
-    <circle cx="100" cy="60" r="3"/><circle cx="210" cy="42" r="2"/><circle cx="260" cy="80" r="3"/><circle cx="407" cy="28" r="2"/>
-  </g>
-  <g class="land">
-    <path d="M0 172 136 55 265 170 400 99 480 170V255H0Z" fill="#767bca"/>
-    <path d="m99 87 37-32 38 34-27-8-13 12-14-13Z" fill="white"/>
-    <path d="M0 128 Q72 84 240 170 Q380 125 480 142V255H0Z" fill="#4a57a0"/>
-    <path d="M0 164H480V255H0Z" fill="#6cb3e3"/>
-    <path d="M287 180h94m-82 12h45m-30 13h44" stroke="#f1e9cf" stroke-width="4" stroke-linecap="round"/>
-    <path d="M0 187Q120 202 190 255H0ZM480 191Q420 221 380 255H480Z" fill="#333878"/>
-  </g>
-</svg>
-<button id="switch">夜にする</button>
-</main>
-<script>
-const button=document.getElementById('switch');
-button.onclick=()=>{
-  const night=document.body.classList.toggle('night');
-  document.getElementById('greeting').textContent=night?'こんばんは！':'こんにちは！';
-  button.textContent=night?'昼にする':'夜にする';
-};
-<\/script>
-</html>`;
 function error(message){
   byId('error').textContent=message;
   byId('error').hidden=!message;
@@ -631,118 +563,26 @@ el('copyErrors').onclick=()=>copyText(true);
 el('copy').onclick=()=>copyText(false);
 el('selectText').onclick=selectCopy;
 el('promptBox').onclose=()=>{el('prompt').value=''};
-function page(title,markup,js='',css=''){
-  return `<!doctype html>
+const newDocument = `<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<style>
-* { box-sizing: border-box }
-body {
-  margin: 0;
-  color: #23233c;
-  background: #f3f4fc;
-  font: 16px/1.7 system-ui, sans-serif;
-}
-main {
-  width: min(90%, 560px);
-  margin: 8vh auto;
-  background: white;
-  border-radius: 20px;
-  padding: min(6%, 36px);
-}
-h1 { margin: 0 0 16px; font-size: 1.65rem }
-button {
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 12px;
-  color: white;
-  background: #6045d6;
-  font-size: 1rem;
-  cursor: pointer;
-}
-${css}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新しいページ</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px }
+  </style>
 </head>
 <body>
-<main>
-  <h1>${title}</h1>
-  ${markup}
-</main>
-${js?'<script>\n'+js+'\n<\/script>':''}
+  <h1>新しいページ</h1>
+  <p>ここから編集できます。</p>
 </body>
 </html>`;
-}
-const docs={
-  fresh:['untitled.html','<!doctype html>\n<html lang="ja">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>新しいページ</title>\n  <style>\n    body { font-family: system-ui, sans-serif; padding: 24px }\n  </style>\n</head>\n<body>\n  <h1>新しいページ</h1>\n  <p>ここから編集できます。</p>\n</body>\n</html>'],
-  try:['sky.html',sample],
-  profile:['profile.html',page('清水 そら',
-    '<p>写真とデザインが好きなフリーランスです。</p>\n  <h2>最近の活動</h2>\n  <ul><li>街の風景を記録する写真展</li><li>季節のポストカード制作</li></ul>',
-    '','body { background: #fff2ef }\nh1 { color: #a43e59 }\n')],
-  chart:['chart.html',page('月別の訪問者数',
-    '<div id="bars"></div>\n  <button id="sort">順番を切り替える</button>',
-    `const data = [120, 180, 135, 210, 240, 160];
-let sorted = false;
-function draw() {
-  const bars = document.querySelector('#bars');
-  bars.replaceChildren();
-  const items = data.map((n, i) => ({month:i + 1, n}));
-  if (sorted) items.sort((a, b) => b.n - a.n);
-  for (const item of items) {
-    const bar = document.createElement('div');
-    bar.style.width = item.n / Math.max(...data) * 100 + '%';
-    bar.textContent = item.month + '月　' + item.n;
-    bars.append(bar);
-  }
-}
-document.querySelector('#sort').onclick = () => {
-  sorted = !sorted;
-  draw();
+el('fresh').onclick=()=>{
+  openDoc('untitled.html',newDocument,true,el('fresh'));
+  const start=newDocument.indexOf('ここから');
+  code.setSelectionRange(start,start+'ここから編集できます。'.length);
 };
-draw();`,
-    '#bars div { background: #d9f4ef; border-left: 5px solid #158573; margin: 10px 0; padding: 6px 12px; min-width: 106px }\n')],
-  quiz:['quiz.html',page('色のクイズ',
-    '<p>光の三原色をすべて同じ強さで重ねると？</p>\n  <button>赤</button> <button>黒</button> <button>白</button>\n  <p id="result" role="status"></p>',
-    `for (const button of document.querySelectorAll('button')) {
-  button.onclick = () => {
-    document.querySelector('#result').textContent =
-      button.textContent === '白' ? '正解です！' : 'もう一度考えてみましょう。';
-  };
-}`)],
-  game:['tap.html',page('タップチャレンジ',
-    '<p id="score">10秒間で何回タップできるでしょう？</p>\n  <button id="tap">スタート</button>',
-    `const tap = document.querySelector('#tap');
-const score = document.querySelector('#score');
-let count = 0, end = 0;
-function update() {
-  const remaining = Math.ceil((end - Date.now()) / 1000);
-  score.textContent = count + ' 回　残り ' + remaining + ' 秒';
-  if (remaining <= 0) {
-    end = 0;
-    score.textContent = '記録は ' + count + ' 回です！';
-    tap.textContent = 'もう一度';
-  } else setTimeout(update, 100);
-}
-tap.onclick = () => {
-  if (!end) {
-    count = 0;
-    end = Date.now() + 10000;
-    tap.textContent = 'タップ！';
-    update();
-  } else if (Date.now() < end) count++;
-};`,
-    '#tap { width: 100%; min-height: 130px; font-size: 1.6rem; touch-action: manipulation; user-select: none }\n')]
-};
-el('examplesBtn').onclick=()=>el('samples').showModal();
-for(const [id,[name,text]] of Object.entries(docs)){
-  el(id).onclick=()=>{
-    const fresh=id==='fresh';
-    if(!fresh)el('samples').close();
-    openDoc(name,text,fresh,fresh?el(id):el('examplesBtn'));
-    if(fresh){const pos=text.indexOf('ここから');code.setSelectionRange(pos,pos+'ここから編集できます。'.length)}
-  };
-}
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
 drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over')};
 drop.ondrop=e=>{
