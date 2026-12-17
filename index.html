@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f7fd">
-<title>HTML Viewer</title>
+<title>HTML Viewer — 表示と編集</title>
 <style>
 *{box-sizing:border-box}
 :root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;color:#212139;--purple:#6244dc;--muted:#66677c;--line:#e1e1ed}
@@ -35,7 +35,7 @@ p{line-height:1.75;margin:0}
 .primary,.secondary{min-height:52px;padding:0 24px;border:1px solid transparent;border-radius:13px}
 .primary{color:white;background:var(--purple);box-shadow:0 3px 6px #532ec21c}
 .secondary{background:white;color:#3d3e55;border-color:#dcdce9;box-shadow:0 2px 4px #27246206}
-#try{margin-top:21px;color:#6046cc;font-size:.9375rem;font-weight:600}
+
 #privacy{display:flex;align-items:center;gap:7px;justify-content:center;font-size:.875rem;color:#717285;flex:none;padding:10px 14px calc(26px + env(safe-area-inset-bottom))}
 #privacy svg{width:17px;height:17px}
 dialog{width:min(92%,510px);border:1px solid var(--line);padding:24px 26px 28px;border-radius:22px;box-shadow:0 20px 80px #15142b24;color:inherit}
@@ -52,12 +52,12 @@ input[type=checkbox]{margin:0;accent-color:var(--purple);width:20px;height:20px}
 .iconbtn{padding:0;color:#505269}
 #name{margin:0 auto 0 4px;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .toolbar button{flex:none}
-#edit,#run{font-size:.9375rem;min-height:44px;padding:0 15px}
+
 #editor,#stage{flex:1;min-height:0;display:flex;flex-direction:column}
 #editor{background:#fff;padding-bottom:env(safe-area-inset-bottom)}
 #code{width:100%;resize:none;border:0;flex:1;background:#fafaff;color:#252444;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));font:1rem/1.65 ui-monospace,Menlo,monospace;tab-size:2;border-bottom:1px solid var(--line)}
 #code:focus{outline:none;box-shadow:inset 0 0 0 2px #c7bcfc}
-#editor .row{padding:6px 18px}
+
 #stage{background:white}
 iframe{display:block;border:none;width:100%;height:100%;min-height:0}
 #work.wide .toolbar{display:none}
@@ -70,9 +70,94 @@ iframe{display:block;border:none;width:100%;height:100%;min-height:0}
  main{padding:22px 16px 12px}#drop{border-radius:21px;padding:32px 14px}.art{width:152px}
  .actions{flex-direction:column;gap:11px;width:min(260px,100%)}#drop p{font-size:.9375rem;margin:10px 0 22px}
  #privacy{font-size:.8125rem;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
- .toolbar{gap:2px}#edit,#run{padding:0 10px}#edit span,#chars{display:none}
+ .toolbar{gap:2px}
 }
-@media(max-height:650px) and (min-width:561px){.art{width:136px;margin-bottom:9px}#drop{padding:22px}#drop p{margin:6px 0 18px}main{padding:18px 18px 10px}#try{margin-top:12px}#privacy{padding-bottom:14px}}
+@media(max-height:650px) and (min-width:561px){.art{width:136px;margin-bottom:9px}#drop{padding:22px}#drop p{margin:6px 0 18px}main{padding:18px 18px 10px}#privacy{padding-bottom:14px}}
+#home main{padding-top:26px}
+#drop{padding:clamp(22px,4vh,46px) 18px}
+.art{width:clamp(140px,21vh,198px);margin-bottom:16px}
+
+
+.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.examples button{background:white;border:1px solid var(--line);padding:14px 8px;gap:9px;font-size:.94rem;box-shadow:0 3px 12px #34267004}
+.examples button:hover{border-color:#a39ce6;background:#fdfcff}
+.tile{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;flex:none}
+.tile svg{width:22px;height:22px}
+#work{background:white}
+.toolbar{gap:10px}
+#name{font-size:.96rem;flex:1}
+#save{min-height:44px;padding:0 16px}
+#tabs{display:flex;gap:3px;padding:3px;background:#f1f1f9;border-radius:12px}
+#tabs button{color:#62627c;font-size:.91rem;min-height:40px;border-radius:9px;padding:0 13px;gap:6px}
+#tabs [aria-pressed=true]{background:white;color:var(--purple);box-shadow:0 1px 5px #35306122}
+#panes{display:flex;flex:1;min-height:0;min-width:0}
+#editor,#preview{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1}
+#editor{background:#fafaff;padding-bottom:0}
+#panes[data-mode=split] #editor{border-right:1px solid var(--line)}
+.tools{padding:4px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));display:flex;gap:5px;align-items:center;min-height:52px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.tools button,.tools .option{font-size:.9rem;padding:0 8px;gap:6px;white-space:nowrap;color:#4e506c}
+.tools button{color:#6047cc}
+.tools .option{margin-left:auto}
+.tools .ico{width:19px;height:19px}
+#preview{background:white}
+#code{display:block;white-space:pre;overflow:auto;overflow-wrap:normal;padding:14px 16px;flex:1;min-height:0;line-height:25px;font-variant-ligatures:none;border:none;resize:none}
+#lines{flex:none;width:4ch;box-sizing:content-box;overflow:hidden;padding:14px 8px 14px 10px;text-align:right;font:1rem/25px ui-monospace,Menlo,monospace;white-space:pre;color:#797991;background:#f0f0f8;user-select:none;-webkit-user-select:none}
+.source{display:flex;flex:1;min-height:0;min-width:0}
+#foot{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 14px env(safe-area-inset-bottom);min-height:40px;color:#696a80;font-size:.875rem;background:#fff}
+#foot button{color:#a32d42;min-height:42px;max-width:72%;justify-content:flex-start;padding:0 8px;font-size:.88rem}
+#brief{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#faults{background:#fff4f3;color:#8c233b;max-height:29vh;overflow:auto;flex:none;padding:8px 16px;border-top:1px solid #efc4cb}
+#faults button{font-size:.9rem;padding:0 8px;text-decoration:underline}
+#faults h3{margin:0;font-size:.94rem}
+#faultList{font: .9rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#faultList div{padding:5px 0}
+#faultList button{min-height:36px}
+#work.wide #foot,#work.wide .tools,#work.wide #faults,#work.wide #notice{display:none}
+#work.wide #panes #editor{display:none}
+#stage{position:relative}
+#empty{margin:auto;padding:20px;text-align:center;color:#747389}
+dialog{max-height:88vh;max-height:88dvh;overflow:auto}
+dialog input[type=text],dialog textarea{font-size:1rem;width:100%;border:1px solid #cecedf;border-radius:9px;padding:12px 10px;color:inherit;background:#fafaff}
+dialog label.field{display:block;margin:18px 0 7px;font-weight:600}
+dialog .end{margin-top:18px;display:flex;justify-content:flex-end;gap:8px}
+dialog .primary,dialog .secondary{min-height:45px;padding:0 16px}
+dialog .note{margin-top:9px}
+dialog img{display:block;margin:14px auto;max-width:100%;max-height:25vh;border-radius:12px}
+#promptBox{width:min(94%,680px)}
+#prompt{height:39vh;margin-top:12px;line-height:1.6}
+#copyState{color:#3e4073;font-size:.92rem}
+#saveError,#imageError{color:#ac2644}
+#photoConfirm:disabled{opacity:.45}
+
+
+@media(orientation:portrait),(max-width:740px){
+ #panes{flex-direction:column}
+ #panes[data-mode=split] #editor{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:740px){
+ .toolbar{flex-wrap:wrap;gap:5px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+ #tabs{order:9;width:100%}#tabs button{flex:1;padding:0 5px}
+ .examples{grid-template-columns:repeat(2,1fr);gap:8px}
+ .examples button{padding:9px 6px}
+
+ #lines{width:3ch;padding-left:4px}
+}
+@media(max-width:420px),(min-width:741px) and (max-width:900px){
+ .tools{padding:2px 5px;gap:0}
+ .tools button,.tools .option{font-size:.875rem;padding:0 6px}
+ .tools .ico{width:17px;height:17px}
+ #foot{padding-inline:6px;font-size:.82rem}
+}
+@media(max-height:600px){#home main{justify-content:flex-start}.tools{min-height:44px;padding-block:0}.toolbar{padding-block:3px}}
+#examplesBtn{margin-top:16px;color:#6046cc;font-size:.95rem}
+#samples .examples{margin-top:14px;grid-template-columns:1fr 1fr}
+#samples .examples button{justify-content:flex-start;padding:12px}
+#samples .examples button:first-child{grid-column:1/-1}
+#saveBox,#photoBox{max-width:450px}
+@media(max-width:680px){.actions{flex-direction:column;gap:10px;width:min(100%,290px)}#home main{padding:18px 14px 8px}#drop p{font-size:.9rem}#drop{padding:22px 10px}.art{width:138px}#samples{padding:16px}#samples .examples button{padding:9px 6px;gap:6px;font-size:.88rem}}
+
+#code{min-width:0}#lines{padding-bottom:30px}
+@media(max-width:360px){.tools .ico{display:none}.tools button,.tools .option{padding-inline:5px}#foot .option{font-size:.85rem;gap:4px}#faults{padding-inline:6px}#faults .row{gap:3px}}
 </style>
 </head>
 <body>
@@ -122,38 +207,94 @@ iframe{display:block;border:none;width:100%;height:100%;min-height:0}
 <p>ファイルを選ぶか、ここにドラッグ＆ドロップ</p>
 <div class="actions">
 <button id="pick" class="primary"><svg class="ico"><use href="#folder"/></svg>ファイルを選ぶ</button>
+<button id="fresh" class="secondary"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>新規作成</button>
 <button id="paste" class="secondary"><svg class="ico"><use href="#clip"/></svg>コードを貼り付け</button>
 </div>
 <input type="file" id="file" accept=".html,.htm,text/html" hidden>
 <div id="error" role="alert" hidden></div>
 </section>
-<button id="try"><svg class="ico"><use href="#play"/></svg>サンプルを試す</button>
+<button id="examplesBtn"><svg class="ico"><use href="#play"/></svg>サンプル集を開く</button>
 </main>
 <footer id="privacy"><svg class="ico"><use href="#lock"/></svg>ファイルはこの端末内で処理されます</footer>
 </div>
 <div id="work" hidden>
 <div class="toolbar">
-<button class="iconbtn" id="close" title="閉じて最初に戻る" aria-label="閉じて最初に戻る"><svg class="ico"><use href="#x"/></svg></button>
+<button class="iconbtn" id="close" aria-label="閉じて最初に戻る"><svg class="ico"><use href="#x"/></svg></button>
 <h2 id="name"></h2>
-<button id="edit" class="secondary" aria-label="コードを編集"><svg class="ico"><use href="#brackets"/></svg><span>コード</span></button>
-<button id="run" class="primary" hidden><svg class="ico"><use href="#play"/></svg>プレビュー</button>
-<button id="again" class="iconbtn" title="最初から実行" aria-label="最初から実行"><svg class="ico"><use href="#refresh"/></svg></button>
+<div id="tabs" role="group" aria-label="表示の切り替え">
+<button data-view="edit"><svg class="ico"><use href="#brackets"/></svg>コード</button>
+<button data-view="split"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg>分割</button>
+<button data-view="view"><svg class="ico"><use href="#play"/></svg>表示</button>
+</div>
+<button id="again" class="iconbtn" title="実行・再読み込み" aria-label="実行・再読み込み"><svg class="ico"><use href="#refresh"/></svg></button>
 <button id="expandBtn" class="iconbtn" title="表示を広げる" aria-label="表示を広げる"><svg class="ico"><use href="#expand"/></svg></button>
+<button id="save" class="primary"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存</button>
 </div>
 <div id="notice" role="status" hidden></div>
-<div id="editor" hidden>
-<textarea id="code" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="HTMLコード" placeholder="ここにHTMLコードを貼り付けてください"></textarea>
-<div class="row"><label class="option"><input id="scripts" type="checkbox" checked>JavaScript を実行</label><span id="chars" class="note"></span></div>
+<div id="panes">
+<section id="editor" aria-label="HTMLの編集">
+<div class="tools">
+<button id="picture"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>画像を挿入</button>
+<input type="file" accept="image/*" id="photo" hidden>
+<button id="ai"><svg class="ico"><use href="#clip"/></svg>AI用の依頼文</button>
+<label class="option" title="分割表示で入力を反映"><input type="checkbox" id="auto" checked>自動更新</label>
 </div>
-<div id="stage"></div>
+<div class="source"><div id="lines" aria-hidden="true">1</div>
+<textarea id="code" wrap="off" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="HTMLコード" placeholder="ここにHTMLコードを貼り付けてください"></textarea></div>
+</section>
+<section id="preview" aria-label="プレビュー"><div id="stage"></div></section>
+</div>
+<div id="faults" hidden>
+<div class="row"><button id="copyErrors">エラーをコピー</button><button id="ask">AI用の依頼文</button><button id="hideFault" aria-label="エラー詳細を隠す"><svg class="ico"><use href="#x"/></svg></button></div>
+<div id="faultList"></div>
+</div>
+<div id="foot">
+<label class="option"><input id="scripts" type="checkbox" checked>JavaScript</label>
+<span id="chars"></span>
+<button id="showFault" hidden><span id="brief"></span></button>
+</div>
 <button id="restore" class="iconbtn" hidden aria-label="ツールバーを表示"><svg class="ico"><use href="#shrink"/></svg></button>
 </div>
+<dialog id="saveBox">
+<div class="row"><h2>HTMLを保存</h2><button class="iconbtn" data-dismiss aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
+<label class="field" for="filename">ファイル名</label>
+<input type="text" id="filename" autocapitalize="off" spellcheck="false">
+<p class="note">編集中の内容を1つのHTMLファイルとしてダウンロードします。元のファイルは変更しません。</p>
+<p id="saveError" role="alert"></p>
+<div class="end"><button class="primary" id="download">ダウンロード</button></div>
+</dialog>
+<dialog id="photoBox">
+<div class="row"><h2>画像を挿入</h2><button class="iconbtn" data-dismiss aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
+<img id="thumb" alt="選択した画像のプレビュー" hidden>
+<p role="alert" id="imageError"></p>
+<label class="field" for="alt">画像の説明（alt）</label>
+<input type="text" id="alt" placeholder="例　夕暮れの海" maxlength="300">
+<p class="note" id="position"></p>
+<p class="note">画像はHTMLに埋め込まれます。保存した作品を共有する場合は、写真や位置情報の取り扱いに注意してください。</p>
+<div class="end"><button class="secondary" data-dismiss>キャンセル</button><button id="photoConfirm" class="primary" disabled>挿入する</button></div>
+</dialog>
+<dialog id="promptBox">
+<div class="row"><h2 id="promptTitle">AIへの修正依頼</h2><button class="iconbtn" data-dismiss aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
+<p class="note" id="copyNote">内容を確認し、名前や個人情報を削除してからコピーしてください。AIへの送信は行いません。埋め込んだ画像は仮の文字列に置き換えます。</p>
+<textarea id="prompt" spellcheck="false" aria-label="修正依頼文"></textarea>
+<p role="status" id="copyState"></p>
+<div class="end"><button class="secondary" id="selectText">全選択</button><button class="primary" id="copy">依頼文をコピー</button></div>
+</dialog>
+<dialog id="samples">
+<div class="row"><h2>サンプル集</h2><button class="iconbtn" data-dismiss aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
+<div class="examples">
+<button id="chart"><span class="tile" style="background:#e4eeff;color:#345fbb"><svg class="ico" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V4m7 15V9" stroke-width="3"/></svg></span>棒グラフ</button><button id="try"><span class="tile" style="background:#fff1d8;color:#a35c0b"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>昼と夜</button>
+<button id="profile"><span class="tile" style="background:#ffe8f0;color:#bb476d"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>自己紹介</button>
+<button id="quiz"><span class="tile" style="background:#e0f6f1;color:#138475"><svg class="ico"><use href="#question"/></svg></span>クイズ</button>
+<button id="game"><span class="tile" style="background:#eee9ff;color:#6645d8"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 5l1 6q0 5-5-1H7q-5 6-5 1l1-6q1-5 5-5ZM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg></span>ミニゲーム</button>
+</div></dialog>
 <dialog id="guide">
 <div class="row"><h2>使い方</h2><button class="iconbtn" id="done" aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
 <h3>iPadでファイルを開く</h3>
 <p>Google ドライブで対象のHTMLを「ファイルに保存」します。Safariでこのページに戻り、「ファイルを選ぶ」から保存先の .html または .htm を選びます。</p>
 <h3>表示と編集</h3>
-<p>「コード」で内容を確認し、変更後は「プレビュー」で再実行できます。右上の拡大ボタンでツールバーを隠せます。編集内容は元のファイルには保存されません。</p>
+<p>「分割」でコードと表示を並べられます。自動更新を切ったときは、丸い矢印で再実行します。「コード」では編集に集中でき、「表示」でプレビューに戻れます。「保存」でHTMLをダウンロードできます。</p>
+<h3>画像の挿入とデバッグ</h3><p>編集中は「画像を挿入」で画像を埋め込めます。エラーが出たら行番号をタップして修正します。「AI用の依頼文」では依頼文を作成し、内容を確認してからコピーできます。自動送信は行いません。</p>
 <h3>対応するHTML</h3>
 <p>CSS・画像・JavaScriptを埋め込んだ単一ファイル用です。外部の画像やライブラリ、別ファイルの読み込み、端末へのデータ保存などは制限されます。</p>
 <div id="settings"><label class="option"><input id="jsPref" type="checkbox" checked>JavaScript を実行</label>
@@ -219,39 +360,153 @@ function notice(message){
   byId('notice').textContent=message;
   byId('notice').hidden=!message;
 }
-function count(){byId('chars').textContent=code.value.length.toLocaleString('ja-JP')+' 文字'}
-function mode(editing){
-  stage.replaceChildren();
-  stage.hidden=editing;
-  byId('editor').hidden=!editing;
-  byId('run').hidden=!editing;
-  for(const id of ['edit','again','expandBtn']) byId(id).hidden=editing;
-  notice('');
-  if(editing){count();code.focus()}
+const el=byId;
+const panes=el('panes'),lines=el('lines'),auto=el('auto');
+let view, timer, composing=false, runNumber=0, rendered=null, issues=[], dirty=false;
+let photoData='', insertion=0, photoId=0;
+function mode(next){
+  clearTimeout(timer);
+  view=panes.dataset.mode=next;
+  el('editor').hidden=next==='view';
+  stage.parentElement.hidden=next==='edit';
+  el('ask').hidden=next!=='view';
+  auto.disabled=next!=='split';
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===next)));
+  if(next==='edit'){
+    stage.replaceChildren();rendered=null;runNumber++;
+  }else if(rendered!==code.value||!stage.firstChild)render();
+  updateStatus();
+  lines.scrollTop=code.scrollTop;
+}
+function updateStatus(){
+  const pending=view==='split'&&rendered!==code.value;
+  el('chars').textContent=pending?'未反映・↻ で実行':code.value.length.toLocaleString('ja-JP')+' 文字';
+  el('name').textContent=el('filename').value+(dirty?' *':'');
+  notice(!scripts.checked?'JavaScript はオフです。画面下のチェックで有効にできます。':'');
+}
+function updateLines(){
+  const n=(code.value.match(/\n/g)||[]).length+1;
+  if(n!==Number(lines.dataset.total)){
+    lines.dataset.total=n;
+    lines.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');
+  }
+  lines.scrollTop=code.scrollTop;
+}
+function schedule(){
+  clearTimeout(timer);
+  if(view==='split'&&auto.checked&&!composing&&rendered!==code.value)timer=setTimeout(render,650);
+}
+function changed(){
+  dirty=code.value!==initial;
+  updateLines();updateStatus();clearErrors();schedule();
+}
+function clearErrors(){
+  issues=[];el('faultList').replaceChildren();el('faults').hidden=true;
+  el('chars').hidden=false;el('showFault').hidden=true;
+}
+function jump(line){
+  if(view==='view')mode('split');
+  const rows=code.value.split('\n');
+  const start=rows.slice(0,line-1).reduce((n,s)=>n+s.length+1,0);
+  el('faults').hidden=true;
+  code.focus();code.setSelectionRange(start,start+rows[line-1].length);
+  code.scrollTop=Math.max(0,25*(line-1)-code.clientHeight/3);
+  lines.scrollTop=code.scrollTop;
+}
+window.addEventListener('message',e=>{
+  const data=e.data;
+  if(!stage.firstChild||e.source!==stage.firstChild.contentWindow||
+    e.origin!=='null'||!data||data.viewer!==runNumber||typeof data.msg!=='string'||
+    rendered!==code.value||issues.length>=10)return;
+  const line=Number.isInteger(data.line)&&data.line>0&&data.line<=Number(lines.dataset.total)?data.line:0;
+  const msg=data.msg.slice(0,600);
+  if(issues.some(item=>item.line===line&&item.msg===msg))return;
+  issues.push({msg,line});
+  const entry=document.createElement('div');
+  if(line){
+    const link=document.createElement('button');
+    link.textContent=line+' 行目';link.onclick=()=>jump(line);entry.append(link);
+  }
+  entry.append(document.createTextNode(msg));el('faultList').append(entry);
+  el('brief').textContent='エラー '+issues.length+'件 ・ '+issues[0].msg;
+  el('chars').hidden=true;el('showFault').hidden=false;
+  if(issues.length===1)el('faults').hidden=false;
+});
+// The reporter is injected on a single line so inline script line numbers stay intact.
+function reporter(id){
+  const report=(msg,line=0)=>parent.postMessage({viewer:id,msg:String(msg).slice(0,600),line},'*');
+  window.addEventListener('error',e=>report(e.message||'スクリプトのエラー',e.lineno));
+  window.addEventListener('unhandledrejection',e=>report('Promise エラー　'+String(e.reason)));
+  window.addEventListener('securitypolicyviolation',e=>report('読み込みを制限しました（'+e.effectiveDirective+'）'));
 }
 function render(){
-  if(!code.value.trim()){notice('HTMLコードを入力してください。');code.focus();return}
-  mode(false);
+  clearTimeout(timer);clearErrors();runNumber++;
+  stage.replaceChildren();rendered=code.value;
+  updateStatus();
+  if(!rendered.trim()){
+    const empty=document.createElement('p');
+    empty.id='empty';empty.textContent='ここにプレビューが表示されます';stage.append(empty);return;
+  }
   const frame=document.createElement('iframe');
   frame.title='HTMLプレビュー';
   frame.setAttribute('sandbox',scripts.checked?'allow-scripts':'');
   frame.referrerPolicy='no-referrer';
   const policy="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline' data:; script-src "+(scripts.checked?"'unsafe-inline' data: blob:":"'none'")+"; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'";
   const guard='<meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="no-referrer">';
-  // Keep the original document element and the attributes on its head.
-  const content=code.value.replace(/^\s*<!doctype\s+html\s*>/i,'');
-  frame.srcdoc='<!doctype html>'+guard+content;
+  const hook=scripts.checked?'<script>('+reporter.toString().replace(/[\r\n]/g,' ')+')('+runNumber+');<\/script>':'';
+  const body=rendered.replace(/^\s*<!doctype\s+html\s*>/i,match=>match.replace(/[^\n]/g,''));
+  frame.srcdoc='<!doctype html>'+guard+hook+body;
   stage.append(frame);
-  if(!scripts.checked) notice('JavaScript はオフです。「コード」から変更できます。');
 }
 function openDoc(name,html,editing,trigger){
-  readId++;
-  error('');returnTo=trigger;
-  byId('name').textContent=name;
-  code.value=html;initial=code.value;scripts.checked=pref.checked;
-  homeView.hidden=true;work.hidden=false;
-  if(editing)mode(true);else render();
+  readId++;clearErrors();error('');returnTo=trigger;
+  el('filename').value=name;
+  code.value=html;initial=code.value;dirty=false;scripts.checked=pref.checked;
+  homeView.hidden=true;work.hidden=false;composing=false;rendered=null;
+  code.setSelectionRange(0,0);code.scrollTop=code.scrollLeft=0;
+  updateLines();mode(editing?'split':'view');
+  if(editing)code.focus();
 }
+function wide(on){
+  if(on&&view==='edit')mode('split');
+  if(on&&rendered!==code.value)render();
+  work.classList.toggle('wide',on);el('restore').hidden=!on;
+}
+function closeDoc(){
+  if(dirty&&!confirm('保存していない変更があります。破棄して閉じますか？'))return;
+  clearTimeout(timer);wide(false);stage.replaceChildren();clearErrors();
+  initial=code.value='';rendered=null;dirty=false;el('name').textContent='';
+  work.hidden=true;homeView.hidden=false;returnTo.focus();
+}
+function execute(){
+  if(view==='edit')mode('split');else render();
+}
+el('help').onclick=()=>el('guide').showModal();
+el('done').onclick=()=>el('guide').close();
+el('pick').onclick=()=>fileInput.click();
+fileInput.onchange=()=>{const f=fileInput.files[0];fileInput.value='';readFile(f)};
+el('paste').onclick=()=>openDoc('index.html','',true,el('paste'));
+el('close').onclick=closeDoc;
+el('again').onclick=execute;
+el('expandBtn').onclick=()=>wide(true);
+el('restore').onclick=()=>wide(false);
+el('hideFault').onclick=()=>el('faults').hidden=true;
+el('showFault').onclick=()=>el('faults').hidden=!el('faults').hidden;
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>mode(b.dataset.view));
+document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+code.oninput=changed;code.onscroll=()=>lines.scrollTop=code.scrollTop;
+code.oncompositionstart=()=>{composing=true;clearTimeout(timer)};
+code.oncompositionend=()=>{composing=false;changed()};
+scripts.onchange=()=>{if(view!=='edit')render();else{clearErrors();updateStatus()}};
+auto.onchange=schedule;
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&work.classList.contains('wide'))wide(false);
+  if(event.target===code&&!event.isComposing&&(event.metaKey||event.ctrlKey)){
+    if(event.key==='Enter'){event.preventDefault();execute()}
+    if(event.key.toLowerCase()==='s'){event.preventDefault();el('save').click()}
+  }
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 async function readFile(file){
   if(!file)return;
   const id=++readId;
@@ -263,34 +518,231 @@ async function readFile(file){
     const head=new TextDecoder().decode(data.slice(0,4096));
     const charset=head.match(/<meta\b[^>]*?charset\s*=\s*["']?([\w-]+)/i)?.[1]||'utf-8';
     let decoder;
-    try{decoder=new TextDecoder(charset)}catch{decoder=new TextDecoder()}
+    try{decoder=new TextDecoder((data.byteLength>=3&&new Uint8Array(data,0,3).join()==='239,187,191')?'utf-8':charset)}catch{decoder=new TextDecoder()}
     const text=decoder.decode(data);
     if(!text.trim())return error('ファイルが空です。別のHTMLファイルを選んでください。');
     openDoc(file.name,text,false,byId('pick'));
   }catch{error('読み込めませんでした。「このiPad内」に保存してから、もう一度選んでください。')}
 }
-function wide(on){work.classList.toggle('wide',on);byId('restore').hidden=!on}
-function closeDoc(){
-  if(code.value!==initial&&!confirm('変更したコードを破棄して閉じますか？'))return;
-  wide(false);stage.replaceChildren();initial=code.value='';byId('name').textContent='';
-  work.hidden=true;homeView.hidden=false;returnTo.focus();
+let lastName='';
+el('save').onclick=()=>{
+  lastName=el('filename').value;el('saveError').textContent='';
+  el('saveBox').showModal();
+};
+el('saveBox').onclose=()=>{el('filename').value=lastName};
+el('filename').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)el('download').click()};
+el('download').onclick=()=>{
+  let name=el('filename').value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'_');
+  if(!name||/^\.html?$/i.test(name)){el('saveError').textContent='ファイル名を入力してください。';return}
+  if(!/\.html?$/i.test(name))name+='.html';
+  // Force UTF-8 on re-opening even when importing a legacy character set.
+  const doc=code.value;
+  const url=URL.createObjectURL(new Blob(['\uFEFF',doc],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  lastName=el('filename').value=name;
+  initial=code.value;dirty=false;el('saveBox').close();updateStatus();
+};
+el('picture').onclick=()=>el('photo').click();
+el('photoBox').onclose=()=>{
+  ++photoId;el('thumb').removeAttribute('src');photoData='';
+};
+el('photo').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file)return;
+  const ticket=++photoId;
+  const thumb=el('thumb'),status=el('imageError');
+  el('photoConfirm').disabled=true;thumb.hidden=true;el('alt').value='';
+  el('position').textContent='';status.textContent='画像を読み込んでいます…';
+  el('photoBox').showModal();
+  try{
+    if(!/^image\/(png|jpeg|gif|webp|avif|bmp)$/i.test(file.type))throw Error('PNG、JPEG、GIF、WebP、AVIF、BMPの画像を選んでください。');
+    const url=await new Promise((resolve,reject)=>{
+      const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('画像を読み込めませんでした。'));r.readAsDataURL(file);
+    });
+    if(ticket!==photoId)return;
+    thumb.src=url;await thumb.decode();
+    if(ticket!==photoId)return;
+    photoData=url;thumb.hidden=false;status.textContent='';
+    const source=code.value,caret=code.selectionStart;
+    const start=source.match(/<body\b[^>]*>/i);
+    const end=source.search(/<\/body\s*>/i);
+    const before=source.slice(0,caret);
+    const inTag=before.lastIndexOf('<')>before.lastIndexOf('>')||
+      /<(script|style|title|textarea|head)\b(?:(?!<\/\1\s*>)[\s\S])*$/i.test(before);
+    const inBody=(!start||caret>=start.index+start[0].length)&&(end<0||caret<=end);
+    const safe=inBody&&!inTag&&(caret!==0||!source.trimStart().startsWith('<!'));
+    insertion=safe?caret:end>=0?end:source.length;
+    el('position').textContent=thumb.naturalWidth+' × '+thumb.naturalHeight+' px　'+(safe?'カーソル位置に挿入します。':'本文の末尾に挿入します。');
+    el('photoConfirm').disabled=false;
+  }catch(err){
+    if(ticket===photoId)status.textContent=err instanceof DOMException?'表示できない画像です。別の形式でお試しください。':err.message;
+  }
+};
+el('photoConfirm').onclick=()=>{
+  if(!photoData)return;
+  const alt=el('alt').value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const tag='\n<img alt="'+alt+'" style="max-width:100%;height:auto" src="'+photoData+'">\n';
+  el('photoBox').close();
+  code.focus();code.setSelectionRange(insertion,insertion);
+  if(!document.execCommand('insertText',false,tag))code.setRangeText(tag,insertion,insertion,'end');
+  changed();
+};
+function errorText(){
+  return issues.map(x=>(x.line?x.line+' 行目　':'')+x.msg).join('\n');
 }
-byId('help').onclick=()=>byId('guide').showModal();
-byId('done').onclick=()=>byId('guide').close();
-byId('pick').onclick=()=>fileInput.click();
-fileInput.onchange=()=>{const f=fileInput.files[0];fileInput.value='';readFile(f)};
-byId('paste').onclick=()=>openDoc('HTMLコード','',true,byId('paste'));
-byId('try').onclick=()=>openDoc('sample.html',sample,false,byId('try'));
-byId('edit').onclick=()=>mode(true);
-byId('run').onclick=byId('again').onclick=render;
-byId('close').onclick=closeDoc;
-byId('expandBtn').onclick=()=>wide(true);
-byId('restore').onclick=()=>wide(false);
-code.oninput=()=>{count();notice('')};
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&work.classList.contains('wide'))wide(false);
-  if(event.target===code&&event.key==='Enter'&&(event.metaKey||event.ctrlKey)){event.preventDefault();render()}
-});
+function maskImages(text){
+  return text.replace(/data:image\/[\w.+-]+(?:;[^,"'\s]*)?,[^"'\s)<>]*/ig,'[埋め込み画像を省略]');
+}
+function makePrompt(){
+  const problems=issues.length?'発生したエラー\n'+maskImages(errorText()):'修正したい点\n（ここに記入）';
+  const source=maskImages(code.value);
+  const note=source!==code.value?'\n画像データは省略しています。置換箇所が分かるように変更点を示してください。':'';
+  return '以下の単一HTMLファイルの問題を調べてください。\n'+problems+
+    '\n\n動作環境\nブラウザ内のsandbox付きiframe。外部リソース・通信・ストレージの利用は制限されています。JavaScriptは'+
+    (scripts.checked?'有効':'無効')+'です。\n\n原因と修正箇所を説明し、既存の機能を保って外部依存のない修正案を示してください。'+note+
+    '\n\nHTML\n'+source;
+}
+function openCopy(errorsOnly){
+  el('promptTitle').textContent=errorsOnly?'エラー内容':'AIへの修正依頼';
+  el('copyNote').hidden=errorsOnly;
+  el('copy').textContent=errorsOnly?'エラーをコピー':'依頼文をコピー';
+  el('copyState').textContent='';
+  el('prompt').value=errorsOnly?maskImages(errorText()):makePrompt();
+  el('promptBox').showModal();
+}
+function selectCopy(){el('prompt').focus();el('prompt').select()}
+async function copyText(errorsOnly){
+  const value=errorsOnly?maskImages(errorText()):el('prompt').value;
+  try{
+    await navigator.clipboard.writeText(value);
+    if(errorsOnly){
+      el('copyErrors').textContent='コピー済み';
+      setTimeout(()=>{el('copyErrors').textContent='エラーをコピー'},1800);
+    }else el('copyState').textContent='コピーしました。';
+  }catch{
+    if(errorsOnly)openCopy(true);
+    selectCopy();el('copyState').textContent='選択したテキストを手動でコピーしてください。';
+  }
+}
+el('ask').onclick=el('ai').onclick=()=>openCopy(false);
+el('copyErrors').onclick=()=>copyText(true);
+el('copy').onclick=()=>copyText(false);
+el('selectText').onclick=selectCopy;
+el('promptBox').onclose=()=>{el('prompt').value=''};
+function page(title,markup,js='',css=''){
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #23233c;
+  background: #f3f4fc;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+main {
+  width: min(90%, 560px);
+  margin: 8vh auto;
+  background: white;
+  border-radius: 20px;
+  padding: min(6%, 36px);
+}
+h1 { margin: 0 0 16px; font-size: 1.65rem }
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: #6045d6;
+  font-size: 1rem;
+  cursor: pointer;
+}
+${css}</style>
+</head>
+<body>
+<main>
+  <h1>${title}</h1>
+  ${markup}
+</main>
+${js?'<script>\n'+js+'\n<\/script>':''}
+</body>
+</html>`;
+}
+const docs={
+  fresh:['untitled.html','<!doctype html>\n<html lang="ja">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>新しいページ</title>\n  <style>\n    body { font-family: system-ui, sans-serif; padding: 24px }\n  </style>\n</head>\n<body>\n  <h1>新しいページ</h1>\n  <p>ここから編集できます。</p>\n</body>\n</html>'],
+  try:['sky.html',sample],
+  profile:['profile.html',page('清水 そら',
+    '<p>写真とデザインが好きなフリーランスです。</p>\n  <h2>最近の活動</h2>\n  <ul><li>街の風景を記録する写真展</li><li>季節のポストカード制作</li></ul>',
+    '','body { background: #fff2ef }\nh1 { color: #a43e59 }\n')],
+  chart:['chart.html',page('月別の訪問者数',
+    '<div id="bars"></div>\n  <button id="sort">順番を切り替える</button>',
+    `const data = [120, 180, 135, 210, 240, 160];
+let sorted = false;
+function draw() {
+  const bars = document.querySelector('#bars');
+  bars.replaceChildren();
+  const items = data.map((n, i) => ({month:i + 1, n}));
+  if (sorted) items.sort((a, b) => b.n - a.n);
+  for (const item of items) {
+    const bar = document.createElement('div');
+    bar.style.width = item.n / Math.max(...data) * 100 + '%';
+    bar.textContent = item.month + '月　' + item.n;
+    bars.append(bar);
+  }
+}
+document.querySelector('#sort').onclick = () => {
+  sorted = !sorted;
+  draw();
+};
+draw();`,
+    '#bars div { background: #d9f4ef; border-left: 5px solid #158573; margin: 10px 0; padding: 6px 12px; min-width: 106px }\n')],
+  quiz:['quiz.html',page('色のクイズ',
+    '<p>光の三原色をすべて同じ強さで重ねると？</p>\n  <button>赤</button> <button>黒</button> <button>白</button>\n  <p id="result" role="status"></p>',
+    `for (const button of document.querySelectorAll('button')) {
+  button.onclick = () => {
+    document.querySelector('#result').textContent =
+      button.textContent === '白' ? '正解です！' : 'もう一度考えてみましょう。';
+  };
+}`)],
+  game:['tap.html',page('タップチャレンジ',
+    '<p id="score">10秒間で何回タップできるでしょう？</p>\n  <button id="tap">スタート</button>',
+    `const tap = document.querySelector('#tap');
+const score = document.querySelector('#score');
+let count = 0, end = 0;
+function update() {
+  const remaining = Math.ceil((end - Date.now()) / 1000);
+  score.textContent = count + ' 回　残り ' + remaining + ' 秒';
+  if (remaining <= 0) {
+    end = 0;
+    score.textContent = '記録は ' + count + ' 回です！';
+    tap.textContent = 'もう一度';
+  } else setTimeout(update, 100);
+}
+tap.onclick = () => {
+  if (!end) {
+    count = 0;
+    end = Date.now() + 10000;
+    tap.textContent = 'タップ！';
+    update();
+  } else if (Date.now() < end) count++;
+};`,
+    '#tap { width: 100%; min-height: 130px; font-size: 1.6rem; touch-action: manipulation; user-select: none }\n')]
+};
+el('examplesBtn').onclick=()=>el('samples').showModal();
+for(const [id,[name,text]] of Object.entries(docs)){
+  el(id).onclick=()=>{
+    const fresh=id==='fresh';
+    if(!fresh)el('samples').close();
+    openDoc(name,text,fresh,fresh?el(id):el('examplesBtn'));
+    if(fresh){const pos=text.indexOf('ここから');code.setSelectionRange(pos,pos+'ここから編集できます。'.length)}
+  };
+}
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
 drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over')};
 drop.ondrop=e=>{
