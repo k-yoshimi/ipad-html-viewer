@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7fd">
+<title>HTML Viewer</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;color:#212139;--purple:#6244dc;--muted:#66677c;--line:#e1e1ed}
+body{margin:0;background:#f7f7fd}
+[hidden]{display:none!important}
+button,textarea,input{font:inherit}
+button{border:0;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;font-weight:600;border-radius:12px;padding:0 14px;touch-action:manipulation;transition:background .15s,transform .15s}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9080fc;outline-offset:3px}
+svg{display:block}
+.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#home,#work{height:100vh;height:100dvh;display:flex;flex-direction:column}
+#home{overflow:auto;background:radial-gradient(ellipse at 18% 22%,#f1efff,transparent 57%),radial-gradient(ellipse at 98% 100%,#edeeff,transparent 54%),#f8f8fd}
+header,.toolbar{display:flex;align-items:center;gap:10px;flex:none;background:white;border-bottom:1px solid var(--line);padding:calc(15px + env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) 15px max(4vw,env(safe-area-inset-left))}
+header{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.37rem;letter-spacing:-.85px;font-weight:720}
+.mark{background:linear-gradient(140deg,#8368ff,#5735d1);color:white;border-radius:11px;width:38px;height:38px;display:grid;place-items:center}
+.mark svg{width:25px;height:25px;stroke-width:2.2}
+#help{color:#545469;font-size:.9375rem;font-weight:550;padding:0 8px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 24px 20px}
+#drop{width:min(100%,740px);border-radius:27px;border:2px dashed #c9c2f3;background:#ffffffed;box-shadow:0 12px 44px #35289908;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:clamp(30px,6vh,62px) 20px;transition:border-color .2s,background .2s}
+#drop.over{background:#eeebff;border-color:var(--purple)}
+.art{width:clamp(160px,24vh,215px);height:auto;margin-bottom:22px}
+h1{font-size:clamp(1.5rem,3.9vw,2rem);letter-spacing:-.04em;margin:0;line-height:1.4}
+p{line-height:1.75;margin:0}
+#drop p{color:var(--muted);margin:10px 0 29px}
+.actions{display:flex;justify-content:center;gap:14px}
+.primary,.secondary{min-height:52px;padding:0 24px;border:1px solid transparent;border-radius:13px}
+.primary{color:white;background:var(--purple);box-shadow:0 3px 6px #532ec21c}
+.secondary{background:white;color:#3d3e55;border-color:#dcdce9;box-shadow:0 2px 4px #27246206}
+#try{margin-top:21px;color:#6046cc;font-size:.9375rem;font-weight:600}
+#privacy{display:flex;align-items:center;gap:7px;justify-content:center;font-size:.875rem;color:#717285;flex:none;padding:10px 14px calc(26px + env(safe-area-inset-bottom))}
+#privacy svg{width:17px;height:17px}
+dialog{width:min(92%,510px);border:1px solid var(--line);padding:24px 26px 28px;border-radius:22px;box-shadow:0 20px 80px #15142b24;color:inherit}
+dialog::backdrop{background:#19162f55}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:1.28rem;margin:0}
+h3{font-size:1rem;margin:20px 0 4px}
+dialog p{color:#5c5d70}
+.option{display:flex;gap:10px;align-items:center;font-size:.94rem;min-height:44px;cursor:pointer}
+input[type=checkbox]{margin:0;accent-color:var(--purple);width:20px;height:20px}
+#settings{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.note{font-size:.875rem;color:#67697d}
+.toolbar{padding:calc(9px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left));gap:6px}
+.iconbtn{padding:0;color:#505269}
+#name{margin:0 auto 0 4px;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.toolbar button{flex:none}
+#edit,#run{font-size:.9375rem;min-height:44px;padding:0 15px}
+#editor,#stage{flex:1;min-height:0;display:flex;flex-direction:column}
+#editor{background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+#code{width:100%;resize:none;border:0;flex:1;background:#fafaff;color:#252444;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));font:1rem/1.65 ui-monospace,Menlo,monospace;tab-size:2;border-bottom:1px solid var(--line)}
+#code:focus{outline:none;box-shadow:inset 0 0 0 2px #c7bcfc}
+#editor .row{padding:6px 18px}
+#stage{background:white}
+iframe{display:block;border:none;width:100%;height:100%;min-height:0}
+#work.wide .toolbar{display:none}
+#restore{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));background:#fffe;border:1px solid var(--line);box-shadow:0 2px 9px #16132c1c}
+#error{color:#ac2644;text-align:center;margin-top:12px}
+#notice{padding:6px 16px;background:#fff3cf;text-align:center;font-size:.9rem}
+@media(hover:hover){button:hover{background:#efedff}.primary:hover{background:#5435ca}.secondary:hover{background:#faf9ff;border-color:#bfb5ef}}
+@media(max-width:560px){
+ header{padding:calc(9px + env(safe-area-inset-top)) 16px 9px}.brand{font-size:1.15rem;gap:9px}.mark{width:33px;height:33px}#help{font-size:.875rem}
+ main{padding:22px 16px 12px}#drop{border-radius:21px;padding:32px 14px}.art{width:152px}
+ .actions{flex-direction:column;gap:11px;width:min(260px,100%)}#drop p{font-size:.9375rem;margin:10px 0 22px}
+ #privacy{font-size:.8125rem;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .toolbar{gap:2px}#edit,#run{padding:0 10px}#edit span,#chars{display:none}
+}
+@media(max-height:650px) and (min-width:561px){.art{width:136px;margin-bottom:9px}#drop{padding:22px}#drop p{margin:6px 0 18px}main{padding:18px 18px 10px}#try{margin-top:12px}#privacy{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="brackets" viewBox="0 0 24 24"><path d="m7 6-5.2 6L7 18m10-12 5.2 6-5.2 6m-3.1-15L10 21"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5a1.5 1.5 0 0 1 1.5-1.5H9L11.5 6h8A1.5 1.5 0 0 1 21 7.5V10M3 18l2.5-8H22l-2.7 9H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="4.5" rx="1.8"/><path d="M8 5H5.8Q4 5 4 7v12q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2M8 12h8m-8 4h5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.6v6.8l5.3-3.4Z" fill="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.5Q12 12.2 12 14m0 3h.01"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+</defs></svg>
+<div id="home">
+<header>
+<div class="brand"><div class="mark"><svg class="ico"><use href="#brackets"/></svg></div>HTML Viewer</div>
+<button id="help"><svg class="ico"><use href="#question"/></svg>使い方</button>
+</header>
+<main>
+<section id="drop">
+<svg class="art" viewBox="0 0 240 172" aria-hidden="true">
+<defs>
+<linearGradient id="back" x2=".3" y2="1"><stop stop-color="#b4a4ff"/><stop offset="1" stop-color="#6842e4"/></linearGradient>
+<linearGradient id="front" x2=".4" y2="1"><stop stop-color="#b5a6ff"/><stop offset="1" stop-color="#8566f5"/></linearGradient>
+<linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9e6ff"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="156" rx="84" ry="7" fill="#eeebff"/>
+<circle cx="25" cy="99" r="4" fill="#a395fd"/><circle cx="206" cy="45" r="5" fill="#ffbd77"/>
+<circle cx="60" cy="24" r="3" fill="#cdc3ff"/><circle cx="217" cy="120" r="3" fill="#fea99a"/>
+<g transform="rotate(-4 120 110)">
+<path d="M41 63q0-12 12-12h39q6 0 11 6l7 8h71q13 0 13 13v62q0 12-13 12H56q-13 0-13-13Z" fill="url(#back)" stroke="#7453da" stroke-width="1.4"/>
+<rect x="61" y="46" width="110" height="88" rx="9" fill="#ffd291" stroke="#ffb75f" stroke-width="1.4" transform="rotate(-9 61 46)"/>
+<g transform="rotate(11 128 78)">
+<path d="M78 24q0-10 10-10h65l26 25v80H78Z" fill="url(#sheet)" stroke="#b4a7f1" stroke-width="1.6"/>
+<path d="M153 14v17q0 8 9 8h17" stroke="#b4a7f1" fill="#dfd9ff" stroke-width="1.6"/>
+<path d="m111 50-12 11 12 11m32-22 12 11-12 11m-12-29-8 35" fill="none" stroke="#6945e2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M45 141 55 95q2-11 13-11h128q12 0 9 12l-11 45q-2 11-14 11H55q-12 0-10-11Z" fill="url(#front)" stroke="#7654df" stroke-width="1.5"/>
+<path d="M56 97q2-11 12-11h128q7 0 8 6" stroke="#d1c7ff" fill="none" stroke-width="2.3"/>
+<path d="M66 136h25" stroke="#e7deff" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+<h1>HTMLファイルを開く</h1>
+<p>ファイルを選ぶか、ここにドラッグ＆ドロップ</p>
+<div class="actions">
+<button id="pick" class="primary"><svg class="ico"><use href="#folder"/></svg>ファイルを選ぶ</button>
+<button id="paste" class="secondary"><svg class="ico"><use href="#clip"/></svg>コードを貼り付け</button>
+</div>
+<input type="file" id="file" accept=".html,.htm,text/html" hidden>
+<div id="error" role="alert" hidden></div>
+</section>
+<button id="try"><svg class="ico"><use href="#play"/></svg>サンプルを試す</button>
+</main>
+<footer id="privacy"><svg class="ico"><use href="#lock"/></svg>ファイルはこの端末内で処理されます</footer>
+</div>
+<div id="work" hidden>
+<div class="toolbar">
+<button class="iconbtn" id="close" title="閉じて最初に戻る" aria-label="閉じて最初に戻る"><svg class="ico"><use href="#x"/></svg></button>
+<h2 id="name"></h2>
+<button id="edit" class="secondary" aria-label="コードを編集"><svg class="ico"><use href="#brackets"/></svg><span>コード</span></button>
+<button id="run" class="primary" hidden><svg class="ico"><use href="#play"/></svg>プレビュー</button>
+<button id="again" class="iconbtn" title="最初から実行" aria-label="最初から実行"><svg class="ico"><use href="#refresh"/></svg></button>
+<button id="expandBtn" class="iconbtn" title="表示を広げる" aria-label="表示を広げる"><svg class="ico"><use href="#expand"/></svg></button>
+</div>
+<div id="notice" role="status" hidden></div>
+<div id="editor" hidden>
+<textarea id="code" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="HTMLコード" placeholder="ここにHTMLコードを貼り付けてください"></textarea>
+<div class="row"><label class="option"><input id="scripts" type="checkbox" checked>JavaScript を実行</label><span id="chars" class="note"></span></div>
+</div>
+<div id="stage"></div>
+<button id="restore" class="iconbtn" hidden aria-label="ツールバーを表示"><svg class="ico"><use href="#shrink"/></svg></button>
+</div>
+<dialog id="guide">
+<div class="row"><h2>使い方</h2><button class="iconbtn" id="done" aria-label="閉じる"><svg class="ico"><use href="#x"/></svg></button></div>
+<h3>iPadでファイルを開く</h3>
+<p>Google ドライブで対象のHTMLを「ファイルに保存」します。Safariでこのページに戻り、「ファイルを選ぶ」から保存先の .html または .htm を選びます。</p>
+<h3>表示と編集</h3>
+<p>「コード」で内容を確認し、変更後は「プレビュー」で再実行できます。右上の拡大ボタンでツールバーを隠せます。編集内容は元のファイルには保存されません。</p>
+<h3>対応するHTML</h3>
+<p>CSS・画像・JavaScriptを埋め込んだ単一ファイル用です。外部の画像やライブラリ、別ファイルの読み込み、端末へのデータ保存などは制限されます。</p>
+<div id="settings"><label class="option"><input id="jsPref" type="checkbox" checked>JavaScript を実行</label>
+<p class="note">自分で作成したものなど、信頼できるHTMLだけを実行してください。ビューアーはファイルをアップロードしません。HTML自身がリンク先への移動などを行う場合があります。</p></div>
+</dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fileInput=byId('file'),homeView=byId('home'),work=byId('work'),stage=byId('stage'),
+      code=byId('code'),drop=byId('drop'),scripts=byId('scripts'),pref=byId('jsPref');
+let initial='',returnTo,readId=0;
+const sample = `<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空の色</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f2f6ff; color:#24274b; font-family:system-ui,sans-serif; text-align:center; transition:.4s }
+main { min-height:100vh; display:grid; justify-items:center; align-content:center; padding:24px; gap:20px }
+svg { width:min(100%,540px); border-radius:24px; background:#9ddcff; transition:.4s }
+h1 { margin:0; font-size:1.7rem }
+button { border:none; border-radius:30px; background:#553cd5; color:white; font:600 17px system-ui; padding:15px 32px; cursor:pointer }
+.night { background:#111532; color:white }
+.night svg { background:#25285f }
+.night button { background:#d4cbff; color:#282045 }
+.night .sun, body:not(.night) .moon { display:none }
+.night .land { filter:brightness(.6) }
+</style>
+<main>
+<h1 id="greeting">こんにちは！</h1>
+<svg viewBox="0 0 480 255" aria-label="山と湖の風景">
+  <circle class="sun" cx="334" cy="76" r="38" fill="#ffec97"/>
+  <g class="moon" fill="#fff7ca">
+    <path d="M345 40a38 38 0 1 0 21 57 36 36 0 0 1-21-57"/>
+    <circle cx="100" cy="60" r="3"/><circle cx="210" cy="42" r="2"/><circle cx="260" cy="80" r="3"/><circle cx="407" cy="28" r="2"/>
+  </g>
+  <g class="land">
+    <path d="M0 172 136 55 265 170 400 99 480 170V255H0Z" fill="#767bca"/>
+    <path d="m99 87 37-32 38 34-27-8-13 12-14-13Z" fill="white"/>
+    <path d="M0 128 Q72 84 240 170 Q380 125 480 142V255H0Z" fill="#4a57a0"/>
+    <path d="M0 164H480V255H0Z" fill="#6cb3e3"/>
+    <path d="M287 180h94m-82 12h45m-30 13h44" stroke="#f1e9cf" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 187Q120 202 190 255H0ZM480 191Q420 221 380 255H480Z" fill="#333878"/>
+  </g>
+</svg>
+<button id="switch">夜にする</button>
+</main>
+<script>
+const button=document.getElementById('switch');
+button.onclick=()=>{
+  const night=document.body.classList.toggle('night');
+  document.getElementById('greeting').textContent=night?'こんばんは！':'こんにちは！';
+  button.textContent=night?'昼にする':'夜にする';
+};
+<\/script>
+</html>`;
+function error(message){
+  byId('error').textContent=message;
+  byId('error').hidden=!message;
+}
+function notice(message){
+  byId('notice').textContent=message;
+  byId('notice').hidden=!message;
+}
+function count(){byId('chars').textContent=code.value.length.toLocaleString('ja-JP')+' 文字'}
+function mode(editing){
+  stage.replaceChildren();
+  stage.hidden=editing;
+  byId('editor').hidden=!editing;
+  byId('run').hidden=!editing;
+  for(const id of ['edit','again','expandBtn']) byId(id).hidden=editing;
+  notice('');
+  if(editing){count();code.focus()}
+}
+function render(){
+  if(!code.value.trim()){notice('HTMLコードを入力してください。');code.focus();return}
+  mode(false);
+  const frame=document.createElement('iframe');
+  frame.title='HTMLプレビュー';
+  frame.setAttribute('sandbox',scripts.checked?'allow-scripts':'');
+  frame.referrerPolicy='no-referrer';
+  const policy="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline' data:; script-src "+(scripts.checked?"'unsafe-inline' data: blob:":"'none'")+"; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'";
+  const guard='<meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="no-referrer">';
+  // Keep the original document element and the attributes on its head.
+  const content=code.value.replace(/^\s*<!doctype\s+html\s*>/i,'');
+  frame.srcdoc='<!doctype html>'+guard+content;
+  stage.append(frame);
+  if(!scripts.checked) notice('JavaScript はオフです。「コード」から変更できます。');
+}
+function openDoc(name,html,editing,trigger){
+  readId++;
+  error('');returnTo=trigger;
+  byId('name').textContent=name;
+  code.value=html;initial=code.value;scripts.checked=pref.checked;
+  homeView.hidden=true;work.hidden=false;
+  if(editing)mode(true);else render();
+}
+async function readFile(file){
+  if(!file)return;
+  const id=++readId;
+  if(!/\.html?$/i.test(file.name))return error('拡張子が .html または .htm のファイルを選んでください。');
+  error('');
+  try{
+    const data=await file.arrayBuffer();
+    if(id!==readId)return;
+    const head=new TextDecoder().decode(data.slice(0,4096));
+    const charset=head.match(/<meta\b[^>]*?charset\s*=\s*["']?([\w-]+)/i)?.[1]||'utf-8';
+    let decoder;
+    try{decoder=new TextDecoder(charset)}catch{decoder=new TextDecoder()}
+    const text=decoder.decode(data);
+    if(!text.trim())return error('ファイルが空です。別のHTMLファイルを選んでください。');
+    openDoc(file.name,text,false,byId('pick'));
+  }catch{error('読み込めませんでした。「このiPad内」に保存してから、もう一度選んでください。')}
+}
+function wide(on){work.classList.toggle('wide',on);byId('restore').hidden=!on}
+function closeDoc(){
+  if(code.value!==initial&&!confirm('変更したコードを破棄して閉じますか？'))return;
+  wide(false);stage.replaceChildren();initial=code.value='';byId('name').textContent='';
+  work.hidden=true;homeView.hidden=false;returnTo.focus();
+}
+byId('help').onclick=()=>byId('guide').showModal();
+byId('done').onclick=()=>byId('guide').close();
+byId('pick').onclick=()=>fileInput.click();
+fileInput.onchange=()=>{const f=fileInput.files[0];fileInput.value='';readFile(f)};
+byId('paste').onclick=()=>openDoc('HTMLコード','',true,byId('paste'));
+byId('try').onclick=()=>openDoc('sample.html',sample,false,byId('try'));
+byId('edit').onclick=()=>mode(true);
+byId('run').onclick=byId('again').onclick=render;
+byId('close').onclick=closeDoc;
+byId('expandBtn').onclick=()=>wide(true);
+byId('restore').onclick=()=>wide(false);
+code.oninput=()=>{count();notice('')};
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&work.classList.contains('wide'))wide(false);
+  if(event.target===code&&event.key==='Enter'&&(event.metaKey||event.ctrlKey)){event.preventDefault();render()}
+});
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over')};
+drop.ondrop=e=>{
+  e.preventDefault();drop.classList.remove('over');
+  if(e.dataTransfer.files.length!==1)return error('HTMLファイルを1つずつ選んでください。');
+  readFile(e.dataTransfer.files[0]);
+};
+</script>
+</body>
+</html>
